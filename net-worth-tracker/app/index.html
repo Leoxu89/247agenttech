@@ -123,7 +123,7 @@ dialog{max-width:min(940px,calc(100vw - 24px));width:100%;max-height:90vh;border
     <p id="exposure-basis" class="muted"></p><p id="share-note" class="muted" hidden>Average = reported shares ÷ disclosed holder accounts. Broker nominees can represent many investors.</p>
   </section>
   <aside class="note" id="source-note"></aside>
-  <div class="toolbar footer"><p class="muted">Snapshots sync across devices after sign-in.</p><div class="toolbar"><a class="btn" href="/retirement" style="text-decoration:none;display:inline-flex;align-items:center">Retirement planner</a><button class="btn" id="export" disabled>Export backup</button><form method="post" action="/lock"><button class="btn">Lock</button></form><label class="btn" for="import">Import backup</label><input class="sr" type="file" accept="application/json,.json" id="import" disabled></div></div>
+  <div class="toolbar footer"><p class="muted">Snapshots sync across devices after sign-in.</p><div class="toolbar"><button class="btn" id="export" disabled>Export backup</button><form method="post" action="/lock"><button class="btn">Lock</button></form><label class="btn" for="import">Import backup</label><input class="sr" type="file" accept="application/json,.json" id="import" disabled></div></div>
   <p class="muted status" id="status" role="status"></p>
 </main>
 <dialog id="metric-dialog" aria-labelledby="metric-title"><div class="modal-heading"><h2 id="metric-title"></h2><button class="btn" id="metric-close" type="button">Close</button></div><div id="metric-body"></div></dialog>
