@@ -119,7 +119,7 @@ async function saveHistory(request,db,owner) {
 export default {
   async fetch(request,env) {
     const url=new URL(request.url);
-    if (!['/','/unlock','/lock','/api/snapshots'].includes(url.pathname)) return bad(404,'Page not found.');
+    if (!['/','/retirement','/unlock','/lock','/api/snapshots'].includes(url.pathname)) return bad(404,'Page not found.');
     const owner=await accessOwner(request,env);
     if(!owner) return page('<!doctype html><html lang="en"><meta charset="utf-8"><title>Owner access required</title><h1>Owner access required</h1><p>Open the tracker through your Cloudflare Access sign-in.</p></html>',401);
     if (!/^\d{4}$/.test(env.WEALTH_PIN ?? '') || !env.WEALTH_SESSION_KEY || !env.DB) return bad(503,'The tracker is being configured.');
@@ -130,6 +130,7 @@ export default {
       if (request.method==='POST' && url.pathname==='/lock') return redirect(cookieName+'=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax');
       const signedIn=await authenticated(request,owner,env);
       if (request.method==='GET' && url.pathname==='/') return signedIn?page(dashboard):loginPage();
+      if (request.method==='GET' && url.pathname==='/retirement') return signedIn?page(planner):loginPage();
       if(url.pathname==='/api/snapshots'){
         if(!signedIn) return bad(401,'Unlock the tracker to access your history.');
         if(request.method==='GET') return await readHistory(env.DB,owner);

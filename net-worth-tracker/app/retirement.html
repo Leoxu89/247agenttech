@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Optimal Early-Retirement &amp; Happiness Calculator</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#18212d; --muted:#5b6776; --faint:#8a94a3;
+    --line:#e4e8ee; --soft:#f2f4f8; --accent:#3056d3; --accent-soft:#eef2ff; --on-accent:#fff;
+    --money:#2e7d32; --freedom:#1565c0; --health:#e65100;
+    --wealth:#2e7d32; --wealthwork:#9aa4b2; --hap:#6a1b9a; --opt:#c62828; --nw:#00897b;
+    --grid:#eef1f6; --grid2:#f5f7fa; --axis:#cfd6e0; --tick:#7b8595;
+    --warn-ink:#8a4b00; --warn-bg:#fff6e8; --warn-line:#ffe0b2; --danger:#b3261e;
+    --hero:linear-gradient(135deg,#eef2ff 0%,#f2fbf5 100%); --hero-line:#dbe3ff;
+    --tip:rgba(20,28,40,.94); --shadow:0 1px 2px rgba(20,30,50,.04),0 4px 16px rgba(20,30,50,.04);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f1318; --card:#171c23; --ink:#e8ecf1; --muted:#9aa5b4; --faint:#6f7a88;
+      --line:#262e38; --soft:#1e252e; --accent:#7b9bff; --accent-soft:#1d2540; --on-accent:#0f1318;
+      --money:#66bb6a; --freedom:#64b5f6; --health:#ffb74d;
+      --wealth:#66bb6a; --wealthwork:#6f7a88; --hap:#ce93d8; --opt:#ef6b6b; --nw:#4db6ac;
+      --grid:#212832; --grid2:#1b2129; --axis:#35404c; --tick:#8a94a3;
+      --warn-ink:#ffcc80; --warn-bg:#2a2115; --warn-line:#4a3a1e; --danger:#ff8a80;
+      --hero:linear-gradient(135deg,#1a2140 0%,#15261d 100%); --hero-line:#2a3560;
+      --tip:rgba(0,0,0,.92); --shadow:none;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.45; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:28px 18px 80px;}
+  header .eyebrow{font-size:.74rem; font-weight:650; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 6px;}
+  header h1{font-size:1.75rem; margin:0 0 8px; letter-spacing:-.02em; line-height:1.15;}
+  header p.sub{margin:0 0 4px; color:var(--muted); max-width:720px;}
+  header p.fine{font-size:.78rem; color:var(--faint); margin:6px 0 0;}
+  .layout{display:grid; grid-template-columns:330px minmax(0,1fr); gap:22px; margin-top:22px; align-items:start;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 18px 20px; box-shadow:var(--shadow);}
+  .card h2{font-size:1rem; margin:0 0 14px; letter-spacing:.005em;}
+  .card h3{font-size:.74rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:20px 0 10px; font-weight:650;}
+  .panel{position:sticky; top:14px; max-height:calc(100vh - 28px); overflow:auto;}
+  @media(max-width:880px){ .layout{grid-template-columns:1fr;} .panel{position:static; max-height:none;} header h1{font-size:1.45rem;} }
+  .panel-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:10px;}
+  .panel-head h2{margin:0;}
+  .panel-toggle{border:1px solid var(--line); background:var(--soft); color:var(--accent); font-weight:600; font-size:.8rem; padding:6px 14px; border-radius:8px; cursor:pointer; flex:none;}
+  .panel-toggle:hover{filter:brightness(.97);}
+  label.switch{display:flex; gap:10px; align-items:flex-start; font-size:.86rem; margin:4px 0 14px; cursor:pointer;}
+  label.switch input{margin-top:2px; width:18px; height:18px; accent-color:var(--accent); flex:none;}
+  label.field{display:block; margin-bottom:13px; font-size:.86rem;}
+  label.field .lab{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; color:var(--muted);}
+  label.field .lab b{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums;}
+  input[type=number],input[type=date]{width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:10px; font:inherit; font-size:.95rem; background:var(--card); color:var(--ink); font-variant-numeric:tabular-nums;}
+  input[type=number]:focus,input[type=date]:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);}
+  input[readonly]{background:var(--soft); color:var(--muted);}
+  input[type=range]{width:100%; accent-color:var(--accent);}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .hint{font-size:.75rem; color:var(--muted); margin-top:3px;}
+  details{border-top:1px solid var(--line); margin-top:14px; padding-top:6px;}
+  details summary{cursor:pointer; font-size:.84rem; color:var(--accent); font-weight:600; padding:6px 0;}
+  .headline{background:var(--hero); border:1px solid var(--hero-line); border-radius:18px; padding:20px 22px; margin-bottom:14px;}
+  .headline .kicker{font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:650;}
+  .headline .big{font-size:2.3rem; font-weight:750; line-height:1.1; letter-spacing:-.02em; margin-top:2px;}
+  .headline .big span{color:var(--accent);}
+  .headline .note{color:var(--muted); margin-top:8px; font-size:.93rem; max-width:680px;}
+  .headline .src{display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-size:.78rem; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 10px;}
+  .headline .src .dot{width:7px; height:7px; border-radius:50%; background:var(--faint);}
+  .headline .src.live .dot{background:var(--nw); box-shadow:0 0 0 3px color-mix(in srgb,var(--nw) 25%,transparent);}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px;}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 14px;}
+  .stat .k{font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);}
+  .stat .v{font-size:1.15rem; font-weight:650; margin-top:3px; font-variant-numeric:tabular-nums;}
+  .tabs{display:flex; gap:4px; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:4px; margin-bottom:16px; position:sticky; top:8px; z-index:6;}
+  .tab{flex:1; white-space:nowrap; border:0; background:transparent; color:var(--muted); font:inherit; font-size:.88rem; font-weight:600; padding:9px 10px; border-radius:9px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px;}
+  @media(max-width:520px){ .tab{font-size:.82rem; padding:8px 6px;} }
+  .tab[aria-selected=true]{background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .pill{font-size:.66rem; font-weight:700; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent); display:none;}
+  .pill.on{display:inline-block;}
+  .pill.live{background:color-mix(in srgb,var(--nw) 16%,transparent); color:var(--nw);}
+  .chartcard{margin-bottom:16px;}
+  .chart-wrap{position:relative; touch-action:pan-y;}
+  svg.chart{width:100%; height:auto; display:block;}
+  svg.chart text{font-family:inherit;}
+  .legend{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.79rem; color:var(--muted); margin-top:8px;}
+  .legend .it{display:flex; align-items:center; gap:6px;}
+  .legend .sw{width:16px; height:4px; border-radius:2px; display:inline-block;}
+  .legend .sw.dash{background:repeating-linear-gradient(90deg,var(--wealthwork) 0 5px,transparent 5px 9px);}
+  .tooltip{position:absolute; pointer-events:none; background:var(--tip); color:#fff; font-size:.74rem; padding:7px 9px; border-radius:8px; transform:translate(-50%,-115%); white-space:nowrap; opacity:0; transition:opacity .08s; z-index:5;}
+  .tooltip b{font-weight:600;}
+  table.scen{width:100%; border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums;}
+  table.scen th,table.scen td{text-align:right; padding:9px 8px; border-bottom:1px solid var(--line);}
+  table.scen th:first-child,table.scen td:first-child{text-align:left;}
+  table.scen thead th{color:var(--muted); font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.04em;}
+  table.scen tr.opt td{background:color-mix(in srgb,var(--wealth) 10%,transparent); font-weight:600;}
+  .tablescroll{overflow-x:auto;}
+  .about p{font-size:.9rem; color:var(--ink); opacity:.88;}
+  .about ul{font-size:.88rem; padding-left:20px; opacity:.88;}
+  .about a{color:var(--accent);}
+  .warn{font-size:.84rem; color:var(--warn-ink); background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:10px 12px; margin-top:10px;}
+  code{background:var(--soft); padding:1px 5px; border-radius:5px; font-size:.85em;}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  .btn{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--soft); color:var(--accent); font-weight:600; font-size:.8rem; padding:7px 12px; border-radius:9px; cursor:pointer; font-family:inherit; text-decoration:none;}
+  .btn:hover{filter:brightness(.97);}
+  .btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent);}
+  .btn.danger{color:var(--danger);}
+  .nw-actions{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;}
+  #nw_card .panel-head{flex-wrap:wrap;}
+  .nw-src{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:.84rem; color:var(--muted); margin:2px 0 6px;}
+  .nw-add{display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; margin-top:10px;}
+  .nw-add .field{margin-bottom:0;}
+  @media(max-width:520px){ .nw-add{grid-template-columns:1fr;} .headline .big{font-size:1.9rem;} }
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chips label{display:flex; align-items:center; gap:6px; font-size:.8rem; border:1px solid var(--line); border-radius:999px; padding:5px 11px; cursor:pointer; background:var(--card);}
+  .chips label:has(input:checked){border-color:var(--accent); background:var(--accent-soft);}
+  .chips input{accent-color:var(--accent); margin:0;}
+  #nw_stats{margin:14px 0 6px;}
+  .nw-verdict{font-size:.92rem; margin-bottom:6px;}
+  .nw-verdict .gap{display:inline-block; font-weight:700; padding:1px 8px; border-radius:6px;}
+  .nw-verdict .gap.up{color:var(--wealth); background:color-mix(in srgb,var(--wealth) 12%,transparent);}
+  .nw-verdict .gap.down{color:var(--opt); background:color-mix(in srgb,var(--opt) 12%,transparent);}
+  .nw-list td,.nw-list th{padding:6px;}
+  .nw-list button{border:none; background:none; color:var(--danger); cursor:pointer; font-size:.8rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Retirement planner</p>
+    <h1>When can you retire happily, and for good?</h1>
+    <p class="sub">Money buys different amounts of happiness at different ages, and free time is worth most while you're young and healthy. This planner models both, compounds your wealth, and finds the retirement age that maximises your <b>lifetime happiness</b> while keeping your nest egg intact.</p>
+    <p class="fine">All figures in today's dollars. Educational model, not financial advice.</p>
+  </header>
+
+  <div class="layout">
+    <!-- ============ INPUTS ============ -->
+    <aside class="card panel">
+      <div class="panel-head">
+        <h2>Your situation</h2>
+        <button type="button" id="togglePanel" class="panel-toggle" aria-expanded="true">Hide</button>
+      </div>
+      <div id="panelBody">
+
+      <label class="field">
+        <span class="lab">Current age <b id="o_age">30</b></span>
+        <input type="number" id="i_age" value="30" min="0" max="80" step="1">
+      </label>
+
+      <label class="field">
+        <span class="lab">Initial investable assets <b id="o_w0"></b></span>
+        <input type="number" id="i_w0" value="200000" min="0" step="1000">
+        <span class="hint" id="w0_hint">Money you can put down to invest today.</span>
+      </label>
+
+      <label class="field">
+        <span class="lab">Annual income if you keep working <b id="o_inc"></b></span>
+        <input type="number" id="i_inc" value="120000" min="0" step="1000">
+        <span class="hint">Take-home pay you save/invest from, per year.</span>
+      </label>
+
+      <label class="field">
+        <span class="lab">Expected return / yr (nominal) <b id="o_r">7%</b></span>
+        <input type="number" id="i_r" value="7" min="-5" max="40" step="0.5">
+        <span class="hint">Before inflation (try 7%, 10%, 20%).</span>
+      </label>
+
+      <label class="field">
+        <span class="lab">Inflation / yr <b id="o_inf">3%</b></span>
+        <input type="number" id="i_inf" value="3" min="0" max="20" step="0.5">
+        <span class="hint">Real return after inflation: <b id="o_rr">&mdash;</b>/yr. Everything stays in today's dollars.</span>
+      </label>
+
+      <h3>Spending &amp; horizon</h3>
+
+      <div class="row2">
+        <label class="field">
+          <span class="lab">Spend / yr working</span>
+          <input type="number" id="i_sw" value="60000" min="0" step="1000">
+        </label>
+        <label class="field">
+          <span class="lab">Spend / yr retired</span>
+          <input type="number" id="i_sr" value="60000" min="0" step="1000">
+        </label>
+      </div>
+      <span class="hint" style="display:block;margin-top:-6px;margin-bottom:12px;">Lifestyle cost. Retired spending is drawn from your portfolio.</span>
+
+      <label class="field">
+        <span class="lab">Plan to age <b id="o_end">90</b></span>
+        <input type="number" id="i_end" value="90" min="40" max="110" step="1">
+      </label>
+
+      <label class="switch">
+        <input type="checkbox" id="i_preserve" checked>
+        <span><b>Sustainable: never spend principal</b><br><span class="hint">Live only off real investment returns so your nest egg keeps its purchasing power. Uncheck to allow drawing it down.</span></span>
+      </label>
+
+      <details>
+        <summary>Happiness model assumptions</summary>
+        <div style="padding-top:8px;">
+          <label class="field">
+            <span class="lab">Value of money emphasis <b id="o_wm">1.0</b></span>
+            <input type="range" id="i_wm" value="1.0" min="0" max="2" step="0.05">
+          </label>
+          <label class="field">
+            <span class="lab">Value of freedom emphasis <b id="o_wf">0.8</b></span>
+            <input type="range" id="i_wf" value="0.8" min="0" max="2" step="0.05">
+            <span class="hint">How much you weigh free time vs. money.</span>
+          </label>
+          <label class="field">
+            <span class="lab">Free time while working <b id="o_fw">30%</b></span>
+            <input type="range" id="i_fw" value="0.30" min="0" max="1" step="0.05">
+            <span class="hint">Evenings/weekends as a fraction of a fully-free year.</span>
+          </label>
+          <label class="field">
+            <span class="lab">Money "satisfies" around <b id="o_c0"></b>/yr</span>
+            <input type="number" id="i_c0" value="75000" min="5000" step="1000">
+            <span class="hint">Spending level where extra dollars add much less happiness (~$75&ndash;100k in the research).</span>
+          </label>
+          <label class="field">
+            <span class="lab">Health declines around age <b id="o_hm">72</b></span>
+            <input type="range" id="i_hm" value="72" min="55" max="90" step="1">
+            <span class="hint">Healthspan midpoint &mdash; where vitality crosses 50%.</span>
+          </label>
+          <label class="field">
+            <span class="lab">Money/freedom "switch on" around age <b id="o_rm">15</b></span>
+            <input type="range" id="i_rm" value="15" min="8" max="25" step="1">
+          </label>
+        </div>
+      </details>
+      </div>
+    </aside>
+
+    <!-- ============ RESULTS ============ -->
+    <main>
+      <div class="headline">
+        <div class="kicker">Your happiest retirement age</div>
+        <div class="big">Retire at <span id="r_optage">&mdash;</span></div>
+        <div class="note" id="r_optnote"></div>
+        <button type="button" class="src" id="r_src" style="display:none;"><span class="dot"></span><span id="r_srctext"></span></button>
+      </div>
+
+      <div class="stats" id="r_stats"></div>
+
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" class="tab" data-tab="plan" aria-selected="true">Plan</button>
+        <button type="button" role="tab" class="tab" data-tab="nw" aria-selected="false">Net worth <span class="pill" id="nw_pill"></span></button>
+        <button type="button" role="tab" class="tab" data-tab="model" aria-selected="false">How it works</button>
+      </nav>
+      <section class="tabpanel" id="tab_plan">
+      <div class="card chartcard">
+        <h2>Lifetime happiness vs. the age you retire</h2>
+        <div class="chart-wrap">
+          <svg class="chart" id="chart_hap" viewBox="0 0 760 360" role="img"></svg>
+          <div class="tooltip" id="tip_hap"></div>
+        </div>
+        <div class="legend">
+          <span class="it"><span class="sw" style="background:var(--hap)"></span> Total lifetime happiness</span>
+          <span class="it"><span class="sw" style="background:var(--opt)"></span> Optimal age</span>
+        </div>
+      </div>
+
+      <div class="card chartcard">
+        <h2>Your wealth over time</h2>
+        <div class="chart-wrap">
+          <svg class="chart" id="chart_wealth" viewBox="0 0 760 360" role="img"></svg>
+          <div class="tooltip" id="tip_wealth"></div>
+        </div>
+        <div class="legend">
+          <span class="it"><span class="sw" style="background:var(--wealth)"></span> Retire at optimal age</span>
+          <span class="it"><span class="sw dash"></span> Keep working to the end</span>
+        </div>
+      </div>
+
+      <div class="card chartcard">
+        <h2>Scenario comparison</h2>
+        <div class="tablescroll"><table class="scen" id="tbl_scen">
+          <thead><tr><th>Strategy</th><th>Lifestyle funded</th><th>Wealth at end</th><th>Lifetime happiness</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="warn" id="r_warn" style="display:none;"></div>
+      </div>
+
+      </section>
+      <section class="tabpanel" id="tab_nw" hidden>
+      <!-- ============ NET WORTH TRACKER ============ -->
+      <div class="card chartcard" id="nw_card">
+        <div class="panel-head">
+          <h2>My net worth</h2>
+          <div class="nw-actions">
+            <label class="btn" for="nw_file">Import tracker backup</label>
+            <input type="file" id="nw_file" accept="application/json,.json" class="sr">
+            <button type="button" class="btn" id="nw_addbtn">Add entry</button>
+          </div>
+        </div>
+        <div class="nw-src" id="nw_src" style="display:none;"></div>
+        <p class="hint" id="nw_intro">Load the <b>Export backup</b> file from your Net Worth Tracker, or add entries by hand. Your figures stay saved on this device only and are never uploaded.</p>
+        <form id="nw_addform" class="nw-add" style="display:none;">
+          <label class="field"><span class="lab">Date</span><input type="date" id="nw_adddate" required></label>
+          <label class="field"><span class="lab">Value (that day's $)</span><input type="number" id="nw_addval" min="0" step="1000" required></label>
+          <button type="submit" class="btn primary">Save</button>
+        </form>
+        <div class="warn" id="nw_err" style="display:none;"></div>
+
+        <div id="nw_body" style="display:none;">
+          <h3>What counts toward retirement</h3>
+          <div class="chips" id="nw_types"></div>
+          <span class="hint" style="display:block;">Pick assets you could live off. Leave out your home and its mortgage unless you'd sell it, and consider leaving out super if you'd retire before you can access it. Ticking Liability subtracts debts.</span>
+
+          <label class="switch" style="margin-top:12px;">
+            <input type="checkbox" id="nw_uselatest" checked>
+            <span><b>Use my latest value as starting assets</b><br><span class="hint">Keeps "Initial investable assets" in step with your newest entry.</span></span>
+          </label>
+
+          <div class="stats" id="nw_stats"></div>
+          <div class="note nw-verdict" id="nw_verdict"></div>
+
+          <h3>Actual vs. plan</h3>
+          <div class="chart-wrap">
+            <svg class="chart" id="chart_nw" viewBox="0 0 760 360" role="img"></svg>
+            <div class="tooltip" id="tip_nw"></div>
+          </div>
+          <div class="legend">
+            <span class="it"><span class="sw" style="background:var(--nw)"></span> Your tracked value (today's $)</span>
+            <span class="it"><span class="sw dash"></span> What the plan predicted from your first included entry</span>
+          </div>
+
+          <h3>How your retirement age has moved</h3>
+          <div class="chart-wrap">
+            <svg class="chart" id="chart_nwage" viewBox="0 0 760 360" role="img"></svg>
+            <div class="tooltip" id="tip_nwage"></div>
+          </div>
+          <div class="legend">
+            <span class="it"><span class="sw" style="background:var(--opt)"></span> Optimal age at the time</span>
+            <span class="it"><span class="sw" style="background:var(--accent)"></span> Earliest sustainable age at the time</span>
+          </div>
+          <p class="hint">Each point re-runs this calculator with your age and value on that date, using today's other settings.</p>
+
+          <details>
+            <summary>Entries (<span id="nw_count">0</span>)</summary>
+            <table class="scen nw-list" id="nw_list">
+              <thead><tr><th>Use</th><th>Date</th><th>Counted</th><th>Net worth</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <span class="hint" style="display:block;margin-top:6px;">Untick entries that were missing accounts, so they don't skew your growth rate.</span>
+            <button type="button" class="btn danger" id="nw_clear" style="margin-top:10px;">Remove all entries from this device</button>
+          </details>
+        </div>
+      </div>
+
+      </section>
+      <section class="tabpanel" id="tab_model" hidden>
+      <div class="card chartcard">
+        <h2>How much happiness money &amp; freedom buy, by age</h2>
+        <div class="chart-wrap">
+          <svg class="chart" id="chart_curves" viewBox="0 0 760 360" role="img"></svg>
+          <div class="tooltip" id="tip_curves"></div>
+        </div>
+        <div class="legend">
+          <span class="it"><span class="sw" style="background:var(--money)"></span> Happiness a dollar can buy</span>
+          <span class="it"><span class="sw" style="background:var(--freedom)"></span> Value of free time</span>
+          <span class="it"><span class="sw" style="background:var(--health)"></span> Health / vitality</span>
+        </div>
+        <p class="hint" style="margin-top:10px;">Both peak in your healthy adult years. Money's payoff fades more slowly than freedom's, because wealth can buy comfort and care when your health can no longer buy adventure.</p>
+      </div>
+
+      <div class="card about">
+        <h2>How this works &amp; the research behind it</h2>
+        <p><b>Wealth (today's dollars).</b> Everything is shown in real terms. Your nominal return is discounted by inflation to a <b>real</b> return &mdash; <code>(1+return)/(1+inflation) &minus; 1</code> &mdash; and that's what compounds your portfolio, so a 10% return with 3% inflation really grows your buying power by ~6.8%/yr. While working you add savings (income &minus; spending). In retirement the default <b>sustainable</b> rule spends only the real return, so your principal keeps its purchasing power and the nest egg lasts indefinitely; the egg you need is roughly <code>retirement spending ÷ real return</code>. If returns can't cover your target, consumption is capped at the return (you live leaner rather than eroding capital). Turn the sustainability switch off to allow drawing principal down instead.</p>
+        <p><b>Happiness.</b> Each year of life earns happiness from two sources:</p>
+        <ul>
+          <li><b>Money</b> &mdash; <code>moneyEmphasis × enjoymentAbility(age) × ln(1 + spending/satisfies)</code>. The <code>ln</code> captures <i>diminishing marginal utility</i>: happiness rises with the <b>logarithm</b> of income, so the first dollars matter far more than the last.</li>
+          <li><b>Freedom</b> &mdash; <code>freedomEmphasis × freedomValue(age) × freeTimeFraction</code>. Retired = a fully free year; working = only the slice of free time you set.</li>
+        </ul>
+        <p>The <b>enjoyment-ability</b> and <b>freedom-value</b> curves both rise out of childhood (kids face real limits) and fade with declining <b>health</b> &mdash; the single biggest multiplier on what you can do with money <i>and</i> time. The tool then tries <i>every</i> retirement age and picks the one with the highest total. Retire too early and you starve the high-value middle years of money; retire too late and you burn your healthiest, freest years at work.</p>
+        <p><b>Grounded in:</b></p>
+        <ul>
+          <li>Killingsworth, Kahneman &amp; Mellers (2023), <i>Income and emotional well-being: A conflict resolved</i> &mdash; well-being rises with <b>log</b> income. <a href="https://www.pnas.org/doi/10.1073/pnas.2208661120" target="_blank" rel="noopener">PNAS</a></li>
+          <li>Bill Perkins, <i>Die With Zero</i> &mdash; the utility of money declines with age; fulfillment = f(health, money, free time), with health the largest factor. <a href="https://www.madfientist.com/bill-perkins-interview/" target="_blank" rel="noopener">Interview</a></li>
+          <li>Blanchett, <i>Estimating the True Cost of Retirement</i> &mdash; the retirement "spending smile" (go-go / slow-go / no-go years). <a href="https://www.kitces.com/blog/estimating-changes-in-retirement-expenditures-and-the-retirement-spending-smile/" target="_blank" rel="noopener">Kitces</a></li>
+          <li>Blanchflower &mdash; the U-shaped happiness curve over the lifespan, lowest near age 47. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7480662/" target="_blank" rel="noopener">PMC</a></li>
+          <li>Healthspan vs. lifespan: disability-free life expectancy ≈ 63&ndash;64 years. <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Healthy_life_years_statistics" target="_blank" rel="noopener">Eurostat</a></li>
+        </ul>
+        <div class="warn">This is a simplified educational model in real (inflation-adjusted) dollars. It ignores taxes, market volatility/sequence-of-returns risk, healthcare shocks, Social Security/pensions, and the genuine uncertainty of your own lifespan. Treat the "optimal age" as a thinking tool, not advice.</div>
+      </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const SVGNS = "http://www.w3.org/2000/svg";
+
+/* ---------- formatting ---------- */
+function money(n){
+  const s = n<0 ? "-" : "";
+  n = Math.abs(n);
+  if(n>=1e9) return s+"$"+(n/1e9).toFixed(n>=1e10?0:1)+"B";
+  if(n>=1e6) return s+"$"+(n/1e6).toFixed(n>=1e7?1:2)+"M";
+  if(n>=1e3) return s+"$"+(n/1e3).toFixed(n>=1e4?0:1)+"K";
+  return s+"$"+Math.round(n);
+}
+function money0(n){ return "$"+Math.round(n).toLocaleString(); }
+
+/* ---------- inputs ---------- */
+function readInputs(){
+  const v = id => parseFloat($(id).value);
+  const rNominal = v("i_r")/100, inflation = v("i_inf")/100;
+  const r = (1+rNominal)/(1+inflation) - 1;   // real return; everything in today's dollars
+  return {
+    a0: Math.round(v("i_age")),
+    W0: v("i_w0"),
+    income: v("i_inc"),
+    rNominal, inflation, r,
+    preserve: $("i_preserve").checked,
+    spendWork: v("i_sw"),
+    spendRetire: v("i_sr"),
+    aEnd: Math.round(v("i_end")),
+    wMoney: v("i_wm"),
+    wFreedom: v("i_wf"),
+    freeWork: v("i_fw"),
+    c0: v("i_c0"),
+    healthMid: v("i_hm"),
+    riseMid: v("i_rm"),
+    riseK: 0.30, healthK: 0.11,
+    moneyHealthExp: 0.6, freedomHealthExp: 1.0
+  };
+}
+
+/* ---------- age curves ---------- */
+function rise(age,p){ return 1/(1+Math.exp(-p.riseK*(age-p.riseMid))); }
+function health(age,p){ return 1/(1+Math.exp(p.healthK*(age-p.healthMid))); }
+function enjoyMoney(age,p){ return rise(age,p)*Math.pow(health(age,p),p.moneyHealthExp); }
+function valueFreedom(age,p){ return rise(age,p)*Math.pow(health(age,p),p.freedomHealthExp); }
+
+/* ---------- simulate a single retirement age R ---------- */
+/* R = first age you are retired. R=a0 -> retire now. R=aEnd+1 -> never retire. */
+function simulate(R,p){
+  let W = p.W0;
+  const ages=[], wealth=[], cons=[], hap=[];
+  let ranOut=null, shortAge=null, total=0;
+  for(let age=p.a0; age<=p.aEnd; age++){
+    ages.push(age); wealth.push(W);
+    let c, Wend;
+    const retired = age>=R;
+    if(!retired){
+      c = p.spendWork;
+      Wend = W*(1+p.r) + (p.income - p.spendWork);
+    } else if(p.preserve){
+      // sustainable: spend only the real return, so principal never declines
+      const realIncome = p.r * W;
+      c = Math.min(p.spendRetire, Math.max(0, realIncome));
+      Wend = W + realIncome - c;                    // >= W (principal preserved or growing)
+      if(c < p.spendRetire - 1e-6 && shortAge===null) shortAge = age;
+    } else {
+      // drawdown allowed: withdraw spending from the portfolio
+      const avail = W*(1+p.r);
+      c = Math.min(p.spendRetire, Math.max(0,avail));
+      Wend = Math.max(0, avail - c);
+      if(avail < p.spendRetire && ranOut===null) ranOut = age;
+    }
+    cons.push(c);
+    const ff = retired ? 1.0 : p.freeWork;
+    const mh = p.wMoney * enjoyMoney(age,p) * Math.log(1 + Math.max(0,c)/p.c0);
+    const fh = p.wFreedom * valueFreedom(age,p) * ff;
+    hap.push(mh+fh);
+    total += mh+fh;
+    W = Wend;
+  }
+  return {ages, wealth, cons, hap, endWealth:W, ranOut, shortAge, total};
+}
+
+/* ---------- optimize over all retirement ages ---------- */
+function optimize(p){
+  const Rs=[], totals=[];
+  let best={R:p.a0, total:-Infinity};
+  for(let R=p.a0; R<=p.aEnd+1; R++){
+    const s = simulate(R,p);
+    Rs.push(R); totals.push(s.total);
+    if(s.total>best.total) best={R, total:s.total, sim:s};
+  }
+  // earliest age you can retire while fully funding your lifestyle (sustainably, if enabled)
+  let sustainableAge=null;
+  for(let R=p.a0; R<=p.aEnd; R++){
+    const s=simulate(R,p);
+    const ok = p.preserve ? (s.shortAge===null) : (s.ranOut===null);
+    if(ok){ sustainableAge=R; break; }
+  }
+  return {Rs, totals, best, sustainableAge, neverRetire:p.aEnd+1};
+}
+
+/* ============ generic SVG line chart with hover ============ */
+function niceTicks(min,max,n){
+  if(min===max){ return [min]; }
+  const span=max-min, raw=span/n, mag=Math.pow(10,Math.floor(Math.log10(raw)));
+  const norm=raw/mag, step=(norm<1.5?1:norm<3?2:norm<7?5:10)*mag;
+  const t=[]; let v=Math.ceil(min/step)*step;
+  for(; v<=max+step*0.001; v+=step) t.push(Math.abs(v)<step*1e-9?0:v);
+  return t;
+}
+function el(tag,attrs){
+  const e=document.createElementNS(SVGNS,tag);
+  for(const k in attrs) e.setAttribute(k,attrs[k]);
+  return e;
+}
+function drawChart(svgId, spec){
+  const svg=$(svgId); svg.innerHTML="";
+  const W=760,H=360, m={l:64,r:18,t:16,b:46};
+  const pw=W-m.l-m.r, ph=H-m.t-m.b;
+  let [x0,x1]=spec.xDomain, [y0,y1]=spec.yDomain;
+  if(y0===y1){ y1=y0+1; }
+  const sx=x=>m.l+(x-x0)/(x1-x0)*pw;
+  const sy=y=>m.t+ph-(y-y0)/(y1-y0)*ph;
+
+  // gridlines + y ticks
+  const yt=spec.yTicks||niceTicks(y0,y1,5);
+  yt.forEach(t=>{
+    const y=sy(t);
+    svg.appendChild(el("line",{x1:m.l,y1:y,x2:W-m.r,y2:y,stroke:"var(--grid)","stroke-width":1}));
+    const lb=el("text",{x:m.l-8,y:y+3.5,"text-anchor":"end","font-size":11,fill:"var(--tick)"});
+    lb.textContent=spec.fmtY?spec.fmtY(t):t;
+    svg.appendChild(lb);
+  });
+  // x ticks
+  const xt=spec.xTicks||niceTicks(x0,x1,7);
+  xt.forEach(t=>{
+    const x=sx(t);
+    svg.appendChild(el("line",{x1:x,y1:m.t,x2:x,y2:m.t+ph,stroke:"var(--grid2)","stroke-width":1}));
+    const lb=el("text",{x:x,y:m.t+ph+18,"text-anchor":"middle","font-size":11,fill:"var(--tick)"});
+    lb.textContent=spec.fmtX?spec.fmtX(t):t;
+    svg.appendChild(lb);
+  });
+  // axis line
+  svg.appendChild(el("line",{x1:m.l,y1:m.t+ph,x2:W-m.r,y2:m.t+ph,stroke:"var(--axis)","stroke-width":1}));
+  // axis labels
+  if(spec.xlabel){const t=el("text",{x:m.l+pw/2,y:H-6,"text-anchor":"middle","font-size":12,fill:"var(--muted)"});t.textContent=spec.xlabel;svg.appendChild(t);}
+  if(spec.ylabel){const t=el("text",{x:14,y:m.t+ph/2,"text-anchor":"middle","font-size":12,fill:"var(--muted)",transform:`rotate(-90 14 ${m.t+ph/2})`});t.textContent=spec.ylabel;svg.appendChild(t);}
+
+  // markers (vertical lines)
+  (spec.markers||[]).forEach(mk=>{
+    const x=sx(mk.x);
+    svg.appendChild(el("line",{x1:x,y1:m.t,x2:x,y2:m.t+ph,stroke:mk.color,"stroke-width":2,"stroke-dasharray":"5 4",opacity:.85}));
+    if(mk.label){const t=el("text",{x:Math.min(x+5,W-m.r-2),y:m.t+12,"font-size":11,fill:mk.color,"font-weight":600,"text-anchor":x>W-90?"end":"start"});t.textContent=mk.label;svg.appendChild(t);}
+  });
+
+  // series
+  spec.series.forEach(s=>{
+    if(!s.points.length) return;
+    let d="";
+    s.points.forEach((pt,i)=>{ d+=(i?"L":"M")+sx(pt[0]).toFixed(2)+" "+sy(pt[1]).toFixed(2)+" "; });
+    const path=el("path",{d:d,fill:"none",stroke:s.color,"stroke-width":s.width||2.4,"stroke-linejoin":"round"});
+    if(s.dash) path.setAttribute("stroke-dasharray","6 5");
+    svg.appendChild(path);
+  });
+
+  // ---- hover ----
+  if(spec.hover && spec.hover.length){
+    const guide=el("line",{x1:0,y1:m.t,x2:0,y2:m.t+ph,stroke:"var(--faint)","stroke-width":1,opacity:0});
+    svg.appendChild(guide);
+    const dots=spec.hover.map(h=>{const c=el("circle",{r:4,fill:h.color,stroke:"var(--card)","stroke-width":1.5,opacity:0});svg.appendChild(c);return c;});
+    const tip=$(spec.tipId);
+    const rect=el("rect",{x:m.l,y:m.t,width:pw,height:ph,fill:"transparent"});
+    svg.appendChild(rect);
+    const wrap=svg.parentElement;
+    function move(evt){
+      const r=svg.getBoundingClientRect();
+      const px=(evt.clientX-r.left)/r.width*W;
+      let xv=x0+(px-m.l)/pw*(x1-x0);
+      xv=Math.max(x0,Math.min(x1,xv));
+      let xi=Math.round(xv);
+      if(spec.nearest){
+        // dated series: snap to the closest real data point instead of whole years
+        let bestD=Infinity;
+        spec.hover.forEach(h=>h.points.forEach(p=>{ const d=Math.abs(p[0]-xv); if(d<bestD){bestD=d; xi=p[0];} }));
+      }
+      const gx=sx(xi);
+      guide.setAttribute("x1",gx); guide.setAttribute("x2",gx); guide.setAttribute("opacity",.9);
+      let rows="";
+      spec.hover.forEach((h,i)=>{
+        const pt=h.points.find(p=>p[0]===xi);
+        if(pt){
+          dots[i].setAttribute("cx",gx); dots[i].setAttribute("cy",sy(pt[1])); dots[i].setAttribute("opacity",1);
+          rows+=`<div><span style="color:${h.color}">&#9632;</span> ${h.label}: <b>${h.fmt(pt[1])}</b></div>`;
+        } else dots[i].setAttribute("opacity",0);
+      });
+      tip.innerHTML=`<b>${spec.hoverTitle?spec.hoverTitle(xi):xi}</b>${rows}`;
+      const left=gx/W*r.width;
+      tip.style.left=left+"px";
+      tip.style.top=(m.t+10)+"px";
+      tip.style.opacity=1;
+    }
+    rect.addEventListener("pointermove",move);
+    rect.addEventListener("pointerdown",move);
+    rect.addEventListener("pointerleave",()=>{
+      guide.setAttribute("opacity",0); dots.forEach(d=>d.setAttribute("opacity",0)); tip.style.opacity=0;
+    });
+  }
+}
+
+/* ============ render everything ============ */
+function render(){
+  const p=readInputs();
+  // keep starting assets in step with the newest tracked net worth entry
+  const latest=nwLatestForInputs(p);
+  $("i_w0").readOnly = latest!==null;
+  $("w0_hint").textContent = latest!==null ? "Synced from your latest net worth entry. Untick the option under My net worth to type your own." : "Money you can put down to invest today.";
+  if(latest!==null){ $("i_w0").value=latest; p.W0=latest; }
+  // guard
+  if(p.aEnd<=p.a0){ $("r_optnote").textContent="Set your planning age above your current age."; return; }
+
+  // echo input labels
+  $("o_age").textContent=p.a0;
+  $("o_w0").textContent=money0(p.W0);
+  $("o_inc").textContent=money0(p.income);
+  $("o_r").textContent=(p.rNominal*100).toFixed(1)+"%";
+  $("o_inf").textContent=(p.inflation*100).toFixed(1)+"%";
+  $("o_rr").textContent=(p.r*100).toFixed(1)+"%";
+  $("o_end").textContent=p.aEnd;
+  $("o_wm").textContent=p.wMoney.toFixed(2);
+  $("o_wf").textContent=p.wFreedom.toFixed(2);
+  $("o_fw").textContent=Math.round(p.freeWork*100)+"%";
+  $("o_c0").textContent=money0(p.c0);
+  $("o_hm").textContent=p.healthMid;
+  $("o_rm").textContent=p.riseMid;
+
+  const opt=optimize(p);
+  const Rstar=opt.best.R;
+  const optSim=opt.best.sim;
+  const neverSim=simulate(opt.neverRetire,p);
+  const nowSim=simulate(p.a0,p);
+
+  // headline
+  if(Rstar>p.aEnd){
+    $("r_optage").textContent="never (keep working)";
+    $("r_optnote").textContent="Under these assumptions, working through your horizon beats retiring early — try a higher return, more savings, or weighting freedom more.";
+  } else {
+    $("r_optage").textContent=Rstar + (Rstar<=p.a0?" (now)":"");
+    const yrs=Rstar-p.a0;
+    let note = Rstar<=p.a0
+      ? "You could step away today and still come out ahead on lifetime happiness."
+      : `That's about <b>${yrs}</b> more year${yrs===1?"":"s"} of work. `;
+    if(Rstar>p.a0){
+      if(p.preserve){
+        note += optSim.shortAge===null
+          ? `Your real investment returns fully cover your lifestyle, so your principal stays intact for life.`
+          : `To avoid touching principal you'd live on about <b>${money0(Math.round(optSim.cons[optSim.cons.length-1]))}</b>/yr (returns only), below your ${money0(p.spendRetire)} target.`;
+      } else {
+        note += optSim.ranOut
+          ? `Heads up: drawing down, your money runs out around <b>${optSim.ranOut}</b>.`
+          : `Your money is projected to last all the way to ${p.aEnd}.`;
+      }
+    }
+    $("r_optnote").innerHTML=note;
+  }
+
+  // stats
+  const nestEgg = p.r>0 ? p.spendRetire/p.r : Infinity;
+  const stats=[
+    ["Real return used", (p.r*100).toFixed(1)+"%"],
+    ["Nest egg to live off returns", isFinite(nestEgg)? money(nestEgg) : "∞ (real return ≤ 0)"],
+    ["Earliest sustainable age", opt.sustainableAge===null? "not within horizon" : (opt.sustainableAge<=p.a0?"now":opt.sustainableAge)],
+    ["Wealth when you retire", Rstar>p.aEnd?"—":money(optSim.wealth[Math.min(Rstar,p.aEnd)-p.a0] ?? optSim.endWealth)],
+    ["Wealth at age "+p.aEnd, money(optSim.endWealth)],
+    ["Years of freedom gained", Rstar>p.aEnd?"0":(p.aEnd-Rstar+1)+" yrs"],
+  ];
+  $("r_stats").innerHTML=stats.map(s=>`<div class="stat"><div class="k">${s[0]}</div><div class="v">${s[1]}</div></div>`).join("");
+
+  /* ----- chart: happiness vs retirement age ----- */
+  const hapPts=opt.Rs.map((R,i)=>[R,opt.totals[i]]);
+  const hMin=Math.min(...opt.totals), hMax=Math.max(...opt.totals);
+  drawChart("chart_hap",{
+    xDomain:[p.a0,p.aEnd+1], yDomain:[hMin-(hMax-hMin)*0.08, hMax+(hMax-hMin)*0.08],
+    xlabel:"Age you retire", ylabel:"Lifetime happiness",
+    fmtY:v=>v.toFixed(0),
+    series:[{points:hapPts,color:"var(--hap)",width:2.6}],
+    markers:[{x:Rstar,color:"var(--opt)",label:"optimal "+(Rstar>p.aEnd?"none":Rstar)}],
+    hover:[{label:"Lifetime happiness",color:"var(--hap)",points:hapPts,fmt:v=>v.toFixed(1)}],
+    tipId:"tip_hap", hoverTitle:a=>"Retire at "+a
+  });
+
+  /* ----- chart: wealth ----- */
+  const wOpt=optSim.ages.map((a,i)=>[a,optSim.wealth[i]]);
+  wOpt.push([p.aEnd+1,optSim.endWealth]);
+  const wWork=neverSim.ages.map((a,i)=>[a,neverSim.wealth[i]]);
+  wWork.push([p.aEnd+1,neverSim.endWealth]);
+  const allW=wOpt.concat(wWork).map(d=>d[1]);
+  drawChart("chart_wealth",{
+    xDomain:[p.a0,p.aEnd], yDomain:[Math.min(0,...allW), Math.max(...allW)*1.05],
+    xlabel:"Age", ylabel:"Wealth (today's $)",
+    fmtY:money,
+    series:[
+      {points:wWork,color:"var(--wealthwork)",width:2,dash:true},
+      {points:wOpt,color:"var(--wealth)",width:2.6}
+    ],
+    markers: Rstar<=p.aEnd ? [{x:Rstar,color:"var(--opt)",label:"retire "+Rstar}] : [],
+    hover:[
+      {label:"Retire optimal",color:"var(--wealth)",points:wOpt,fmt:money},
+      {label:"Keep working",color:"var(--faint)",points:wWork,fmt:money}
+    ],
+    tipId:"tip_wealth", hoverTitle:a=>"Age "+a
+  });
+
+  /* ----- chart: curves ----- */
+  const cm=[],cf=[],ch=[];
+  for(let age=0; age<=95; age++){ cm.push([age,enjoyMoney(age,p)]); cf.push([age,valueFreedom(age,p)]); ch.push([age,health(age,p)]); }
+  drawChart("chart_curves",{
+    xDomain:[0,95], yDomain:[0,1.02],
+    xlabel:"Age", ylabel:"Relative value (0–1)",
+    fmtY:v=>v.toFixed(1),
+    series:[
+      {points:cm,color:"var(--money)",width:2.6},
+      {points:cf,color:"var(--freedom)",width:2.6},
+      {points:ch,color:"var(--health)",width:1.8,dash:true}
+    ],
+    markers:[{x:p.a0,color:"var(--faint)",label:"you"}],
+    hover:[
+      {label:"$ → happiness",color:"var(--money)",points:cm,fmt:v=>(v*100).toFixed(0)+"%"},
+      {label:"Freedom value",color:"var(--freedom)",points:cf,fmt:v=>(v*100).toFixed(0)+"%"},
+      {label:"Health",color:"var(--health)",points:ch,fmt:v=>(v*100).toFixed(0)+"%"}
+    ],
+    tipId:"tip_curves", hoverTitle:a=>"Age "+a
+  });
+
+  /* ----- scenario table ----- */
+  const rows=[
+    {name:"Retire now ("+p.a0+")", sim:nowSim, R:p.a0},
+    {name:"Optimal"+(Rstar>p.aEnd?" (never)":" ("+Rstar+")"), sim:optSim, R:Rstar, opt:true},
+    {name:"Never retire", sim:neverSim, R:opt.neverRetire},
+  ];
+  if(opt.sustainableAge!==null && opt.sustainableAge>p.a0 && opt.sustainableAge!==Rstar){
+    rows.splice(1,0,{name:"Sustainable ("+opt.sustainableAge+")", sim:simulate(opt.sustainableAge,p), R:opt.sustainableAge});
+  }
+  $("tbl_scen").querySelector("tbody").innerHTML=rows.map(rw=>{
+    let funded;
+    if(p.preserve){ funded = rw.sim.shortAge===null ? "fully" : ("lean from "+rw.sim.shortAge); }
+    else { funded = rw.sim.ranOut ? ("runs out @"+rw.sim.ranOut) : "to "+p.aEnd; }
+    return `<tr class="${rw.opt?"opt":""}"><td>${rw.name}</td><td>${funded}</td><td>${money(rw.sim.endWealth)}</td><td>${rw.sim.total.toFixed(1)}</td></tr>`;
+  }).join("");
+
+  // warning
+  const warn=$("r_warn");
+  if(opt.sustainableAge===null){
+    warn.style.display="block";
+    warn.innerHTML = p.r<=0
+      ? "Your <b>real return is ≤ 0</b> — inflation is cancelling out your returns, so no portfolio is self-sustaining. Raise your expected return or lower your inflation assumption."
+      : "Within your horizon your portfolio never grows enough to fund your retirement spending from real returns alone. The optimal age above accepts a leaner, returns-only lifestyle in exchange for freedom — raise savings, return, or starting assets, or lower retirement spending, to reach a fully sustainable retirement.";
+  } else warn.style.display="none";
+
+  renderNetWorth(p, opt);
+}
+
+/* ============ net worth tracker ============ */
+/* Entries come from the Net Worth Tracker's "Export backup" file
+   ([{date, rows:[[label,type,sector,valueAUD,details?]], historical?:{net}}])
+   or are typed in by hand. They are kept in this browser only. */
+const NW_KEY="retirement.networth.v1";
+const NW_TYPES=["Cash","Listed shares","Funds","Unreconciled equity","Crypto","Super","Other assets","Business equity","Property","Liability"];
+const NW_DEFAULT_TYPES=["Cash","Listed shares","Funds","Unreconciled equity","Crypto","Super","Other assets"];
+/* When this page is served by the Net Worth Tracker itself, the tracker sets
+   window.NW_LIVE_URL and the page reads your snapshots straight from it. */
+const NW_LIVE_URL = typeof window.NW_LIVE_URL==="string" ? window.NW_LIVE_URL : null;
+let nw={entries:[], types:NW_DEFAULT_TYPES.slice(), useLatest:true, excluded:[]};
+let nwLive={state:NW_LIVE_URL?"loading":"off", at:null, error:""};
+try{
+  const saved=JSON.parse(localStorage.getItem(NW_KEY)||"null");
+  if(saved && Array.isArray(saved.entries)) nw={entries:saved.entries, types:Array.isArray(saved.types)?saved.types:nw.types, useLatest:saved.useLatest!==false, excluded:Array.isArray(saved.excluded)?saved.excluded:[]};
+}catch(e){}
+function nwSave(){
+  // live snapshots are never written to this browser; only manual entries and your choices are
+  const live=nwLive.state==="ok";
+  const out={types:nw.types, useLatest:nw.useLatest,
+    entries: live ? nw.entries.filter(e=>e.manual) : nw.entries,
+    excluded: nw.entries.filter(e=>e.include===false).map(e=>e.date)};
+  try{ localStorage.setItem(NW_KEY, JSON.stringify(out)); }catch(e){}
+}
+async function nwLoadLive(){
+  if(!NW_LIVE_URL) return;
+  nwLive.state="loading"; render();
+  try{
+    const r=await fetch(NW_LIVE_URL,{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
+    const data=await r.json().catch(()=>null);
+    if(!r.ok || !data) throw Error((data&&data.error) || "Your tracker didn't respond. Try again.");
+    nw.entries=nw.entries.filter(e=>e.manual);
+    if(Array.isArray(data.records) && data.records.length) nwImport(data.records,{live:true});
+    nwLive={state:"ok", at:new Date(), error:""};
+  }catch(e){ nwLive={state:"error", at:null, error:e.message}; }
+  render();
+}
+
+const isoDate=d=>typeof d==="string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d));
+function yearFrac(iso){ const d=new Date(iso+"T00:00:00"); const y=d.getFullYear(); return y+(d-new Date(y,0,1))/(365.25*864e5); }
+const nowYear=()=>{ const d=new Date(); return d.getFullYear()+(d-new Date(d.getFullYear(),0,1))/(365.25*864e5); };
+
+function nwCounted(e){
+  if(e.manual) return e.value;
+  let v=0;
+  for(const r of e.rows){
+    if(!nw.types.includes(r[1])) continue;
+    v += r[1]==="Liability" ? -r[3] : r[3];
+  }
+  return v;
+}
+function nwNet(e){
+  if(e.manual) return e.value;
+  if(e.historical && Number.isFinite(e.historical.net)) return e.historical.net;
+  return e.rows.reduce((t,r)=>t+(r[1]==="Liability"?-r[3]:r[3]),0);
+}
+
+function nwImport(data,opts){
+  const list=Array.isArray(data)?data:(data && Array.isArray(data.records)?data.records:null);
+  if(!list || !list.length) throw Error("That file doesn't look like a Net Worth Tracker backup.");
+  const incoming=list.map(s=>{
+    if(!s || !isoDate(s.date) || !Array.isArray(s.rows)) throw Error("A snapshot in the file is missing its date or rows.");
+    const rows=s.rows.filter(r=>Array.isArray(r) && typeof r[1]==="string" && Number.isFinite(r[3]))
+                     .map(r=>[String(r[0]||""), r[1], "", Math.max(0,r[3])]);
+    const net=s.historical && Number.isFinite(s.historical.net) ? {net:s.historical.net} : undefined;
+    return {date:s.date, rows, historical:net};
+  });
+  const prev=new Map(nw.entries.map(e=>[e.date+(e.manual?"#m":""),e]));
+  const kept=nw.entries.filter(e=>e.manual || !incoming.some(i=>i.date===e.date));
+  incoming.forEach(i=>{ const old=prev.get(i.date); i.include = old ? old.include!==false : !nw.excluded.includes(i.date); if(opts&&opts.live) i.live=true; });
+  nw.entries=kept.concat(incoming).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!(opts&&opts.live)) nwSave();
+  return incoming.length;
+}
+
+function nwShowErr(msg){ const w=$("nw_err"); w.style.display=msg?"block":"none"; w.textContent=msg||""; }
+
+/* real (today's $) series of included entries, oldest first */
+function nwSeries(p){
+  const now=nowYear();
+  return nw.entries.filter(e=>e.include!==false).map(e=>{
+    const t=yearFrac(e.date), ago=Math.max(0,now-t), k=Math.pow(1+p.inflation,ago);
+    return {e, t, ago, age:p.a0-ago, value:nwCounted(e)*k, net:nwNet(e)*k};
+  });
+}
+
+/* future value while working, continuous in years: V0 grown at r plus savings s/yr */
+function planValue(V0,s,r,t){ if(Math.abs(r)<1e-9) return V0+s*t; const g=Math.pow(1+r,t); return V0*g + s*(g-1)/r; }
+
+function nwLatestForInputs(p){
+  if(!nw.useLatest) return null;
+  const s=nwSeries(p);
+  return s.length ? Math.max(0,Math.round(s[s.length-1].value)) : null;
+}
+
+function renderNetWorth(p, opt){
+  const has=nw.entries.length>0;
+  const latestDate=has?nw.entries[nw.entries.length-1].date:"";
+  // source line in the card
+  const srcEl=$("nw_src");
+  if(NW_LIVE_URL){
+    srcEl.style.display="";
+    srcEl.innerHTML = nwLive.state==="ok"
+      ? `<span class="pill on live">Live</span> Reading your tracker${latestDate?", latest snapshot "+latestDate:""}. <button type="button" class="btn" id="nw_refresh">Refresh</button> <a class="btn" href="/">Open tracker</a>`
+      : nwLive.state==="loading" ? "Loading your latest snapshots…"
+      : `<span>${nwLive.error}</span> <button type="button" class="btn" id="nw_refresh">Try again</button>`;
+  } else srcEl.style.display="none";
+  // tab pill + headline chip
+  const pill=$("nw_pill");
+  pill.className="pill"+(has?" on":"")+(nwLive.state==="ok"?" live":"");
+  pill.textContent=nwLive.state==="ok"?"Live":has?nw.entries.length:"";
+  const chip=$("r_src");
+  if(has && nw.useLatest){
+    chip.style.display="";
+    chip.classList.toggle("live",nwLive.state==="ok");
+    $("r_srctext").textContent=(nwLive.state==="ok"?"Live from your tracker":"From your net worth entries")+" · "+latestDate;
+  } else chip.style.display="none";
+  $("nw_body").style.display=has?"":"none";
+  $("nw_intro").style.display=has?"none":"";
+  $("nw_uselatest").checked=nw.useLatest;
+  $("nw_count").textContent=nw.entries.length;
+  // type chips (only types that appear in your data, plus your current picks)
+  const present=new Set(nw.entries.flatMap(e=>e.manual?[]:e.rows.map(r=>r[1])));
+  $("nw_types").innerHTML=NW_TYPES.filter(t=>present.has(t)).map(t=>
+    `<label><input type="checkbox" data-type="${t}" ${nw.types.includes(t)?"checked":""}> ${t}</label>`).join("")
+    || '<span class="hint">Manual entries are counted as entered.</span>';
+  // entries table
+  $("nw_list").querySelector("tbody").innerHTML=nw.entries.slice().reverse().map(e=>{
+    const i=nw.entries.indexOf(e);
+    return `<tr><td><input type="checkbox" data-inc="${i}" ${e.include!==false?"checked":""}></td><td>${e.date}${e.manual?" (manual)":""}</td><td>${money(nwCounted(e))}</td><td>${money(nwNet(e))}</td><td><button type="button" data-del="${i}" aria-label="Remove entry">Remove</button></td></tr>`;
+  }).join("");
+  if(!has) return;
+
+  const S=nwSeries(p);
+  const save=p.income-p.spendWork;
+  const stats=[], verdict=[];
+  if(!S.length){
+    $("nw_stats").innerHTML=""; $("nw_verdict").textContent="Tick at least one entry to use it.";
+    ["chart_nw","chart_nwage"].forEach(id=>$(id).innerHTML="");
+    return;
+  }
+  const first=S[0], last=S[S.length-1], span=last.t-first.t;
+  stats.push(["Counted toward retirement", money(last.value)], ["Net worth", money(last.net)], ["Latest entry", last.e.date]);
+
+  let implied=null;
+  if(span>=0.5){
+    const planNow=planValue(first.value,save,p.r,span);
+    const actualPace=(last.value-first.value)/span, planPace=(planNow-first.value)/span;
+    stats.push(["Your pace / yr", money(actualPace)], ["Plan's pace / yr", money(planPace)]);
+    const gap=last.value-planNow;
+    verdict.push(`Since ${first.e.date} you're <span class="gap ${gap>=0?"up":"down"}">${money(Math.abs(gap))} ${gap>=0?"ahead":"behind"}</span> of what this plan predicted (in today's dollars).`);
+    // savings rate your history implies, then what that does to the decision
+    const g=Math.pow(1+p.r,span);
+    implied = Math.abs(p.r)<1e-9 ? (last.value-first.value)/span : (last.value-first.value*g)*p.r/(g-1);
+    const q=Object.assign({},p,{W0:last.value, income:p.spendWork+implied});
+    const o2=optimize(q);
+    const fmtAge=(R,end)=>R===null?"not within horizon":R>end?"never":R<=p.a0?"now":R;
+    verdict.push(`Your history implies you add about <b>${money(implied)}</b>/yr beyond growth, versus <b>${money(save)}</b>/yr in your settings. At your actual pace the optimal age would be <b>${fmtAge(o2.best.R,p.aEnd)}</b> and the earliest sustainable age <b>${fmtAge(o2.sustainableAge,p.aEnd)}</b>, compared with <b>${fmtAge(opt.best.R,p.aEnd)}</b> and <b>${fmtAge(opt.sustainableAge,p.aEnd)}</b> above.`);
+  } else {
+    verdict.push("Add an entry from at least six months ago to compare your real progress with the plan.");
+  }
+  $("nw_stats").innerHTML=stats.map(s=>`<div class="stat"><div class="k">${s[0]}</div><div class="v">${s[1]}</div></div>`).join("");
+  $("nw_verdict").innerHTML=verdict.map(v=>`<p style="margin:6px 0;">${v}</p>`).join("");
+
+  /* chart: actual vs plan */
+  const actualPts=S.map(d=>[d.t,d.value]);
+  const planPts=S.map(d=>[d.t,planValue(first.value,save,p.r,d.t-first.t)]);
+  const ys=actualPts.concat(planPts).map(d=>d[1]);
+  const xMin=first.t, xMax=Math.max(last.t, first.t+0.5);
+  const fmtT=t=>{ const d=S.reduce((b,x)=>Math.abs(x.t-t)<Math.abs(b.t-t)?x:b,S[0]); return d.e.date; };
+  drawChart("chart_nw",{
+    xDomain:[xMin,xMax], yDomain:[Math.min(0,...ys), Math.max(...ys,1)*1.06],
+    xlabel:"Date", ylabel:"Value (today's $)", fmtY:money, fmtX:t=>Math.floor(t),
+    xTicks:niceTicks(Math.ceil(xMin),Math.floor(xMax),7).filter(t=>Number.isInteger(t)),
+    series:[{points:planPts,color:"var(--wealthwork)",width:2,dash:true},{points:actualPts,color:"var(--nw)",width:2.6}],
+    hover:[{label:"Tracked",color:"var(--nw)",points:actualPts,fmt:money},{label:"Plan",color:"var(--faint)",points:planPts,fmt:money}],
+    nearest:true, tipId:"tip_nw", hoverTitle:fmtT
+  });
+
+  /* chart: optimal / sustainable age at each entry */
+  const optPts=[], susPts=[];
+  S.forEach(d=>{
+    const a=Math.round(d.age);
+    if(a<0 || a>=p.aEnd) return;
+    const o=optimize(Object.assign({},p,{a0:a, W0:Math.max(0,d.value)}));
+    optPts.push([d.t, Math.min(o.best.R,p.aEnd+1)]);
+    if(o.sustainableAge!==null) susPts.push([d.t,o.sustainableAge]);
+  });
+  const ages=optPts.concat(susPts).map(d=>d[1]);
+  drawChart("chart_nwage",{
+    xDomain:[xMin,xMax], yDomain:ages.length?[Math.min(...ages)-2, Math.max(...ages)+2]:[p.a0,p.aEnd],
+    xlabel:"Date", ylabel:"Retirement age", fmtY:v=>v.toFixed(0), fmtX:t=>Math.floor(t),
+    xTicks:niceTicks(Math.ceil(xMin),Math.floor(xMax),7).filter(t=>Number.isInteger(t)),
+    series:[{points:optPts,color:"var(--opt)",width:2.4},{points:susPts,color:"var(--accent)",width:2.4}],
+    hover:[{label:"Optimal",color:"var(--opt)",points:optPts,fmt:v=>v>p.aEnd?"never":v},{label:"Sustainable",color:"var(--accent)",points:susPts,fmt:v=>v}],
+    nearest:true, tipId:"tip_nwage", hoverTitle:fmtT
+  });
+}
+
+$("nw_file").addEventListener("change", async ev=>{
+  const f=ev.target.files[0]; ev.target.value="";
+  if(!f) return;
+  try{
+    if(f.size>5e6) throw Error("That file is larger than 5 MB.");
+    const n=nwImport(JSON.parse(await f.text()));
+    nwShowErr(""); render();
+    $("nw_verdict").insertAdjacentHTML("afterbegin",`<p style="margin:6px 0;color:var(--nw);">Imported ${n} snapshot${n===1?"":"s"}.</p>`);
+  }catch(e){ nwShowErr(e instanceof SyntaxError ? "That file isn't valid JSON." : e.message); }
+});
+$("nw_addbtn").addEventListener("click",()=>{
+  const f=$("nw_addform"); f.style.display=f.style.display==="none"?"":"none";
+  if(!$("nw_adddate").value) $("nw_adddate").value=new Date().toISOString().slice(0,10);
+});
+$("nw_addform").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const date=$("nw_adddate").value, value=parseFloat($("nw_addval").value);
+  if(!isoDate(date) || !Number.isFinite(value) || value<0){ nwShowErr("Enter a date and a value of zero or more."); return; }
+  nw.entries=nw.entries.filter(e=>!(e.manual && e.date===date));
+  nw.entries.push({date, manual:true, value, include:true});
+  nw.entries.sort((a,b)=>a.date.localeCompare(b.date));
+  nwSave(); nwShowErr(""); $("nw_addval").value=""; $("nw_addform").style.display="none"; render();
+});
+$("nw_types").addEventListener("change",ev=>{
+  const t=ev.target.dataset.type; if(!t) return;
+  nw.types = ev.target.checked ? nw.types.concat(t) : nw.types.filter(x=>x!==t);
+  nwSave(); render();
+});
+$("nw_list").addEventListener("change",ev=>{
+  const i=ev.target.dataset.inc; if(i===undefined) return;
+  nw.entries[+i].include=ev.target.checked; nwSave(); render();
+});
+$("nw_list").addEventListener("click",ev=>{
+  const i=ev.target.dataset.del; if(i===undefined) return;
+  nw.entries.splice(+i,1); nwSave(); render();
+});
+$("nw_uselatest").addEventListener("change",ev=>{ nw.useLatest=ev.target.checked; nwSave(); render(); });
+$("nw_clear").addEventListener("click",()=>{
+  if(!window.confirm("Remove all net worth entries saved in this browser? Your tracker itself is not affected.")) return;
+  nw.entries=[]; nwSave(); render();
+});
+
+$("nw_src").addEventListener("click",ev=>{ if(ev.target.id==="nw_refresh") nwLoadLive(); });
+$("r_src").addEventListener("click",()=>showTab("nw"));
+
+/* ---------- tabs ---------- */
+function showTab(name){
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.tab===name)));
+  document.querySelectorAll(".tabpanel").forEach(p=>p.hidden = p.id!=="tab_"+name);
+  try{ localStorage.setItem("retirement.tab",name); }catch(e){}
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showTab(t.dataset.tab)));
+try{ const t=localStorage.getItem("retirement.tab"); if(t && $("tab_"+t)) showTab(t); }catch(e){}
+
+/* ---------- wire up ---------- */
+["i_age","i_w0","i_inc","i_r","i_inf","i_sw","i_sr","i_end","i_wm","i_wf","i_fw","i_c0","i_hm","i_rm"]
+  .forEach(id=>{ $(id).addEventListener("input",render); });
+$("i_preserve").addEventListener("change",render);
+
+/* ---------- collapsible input panel (collapsed by default on mobile) ---------- */
+const tbtn=$("togglePanel"), pbody=$("panelBody"), aside=document.querySelector(".panel");
+function setCollapsed(c){
+  aside.classList.toggle("collapsed", c);
+  pbody.style.display = c ? "none" : "";
+  tbtn.textContent = c ? "Show" : "Hide";
+  tbtn.setAttribute("aria-expanded", String(!c));
+}
+tbtn.addEventListener("click", ()=> setCollapsed(pbody.style.display!=="none"));
+setCollapsed(window.matchMedia("(max-width:880px)").matches);
+
+render();
+nwLoadLive();
+</script>
+</body>
+</html>
