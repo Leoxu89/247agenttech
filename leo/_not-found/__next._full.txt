@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+2:"/leo/_next/static/chunks/0s_obmmfv4-ny.js"
+3:"LanguageProvider"
+4:I[33499,["$2"],"$3"]
+5:I[3020,["$2"],"SiteHeader"]
+6:I[39756,["$2"],"default"]
+7:I[37457,["$2"],"default"]
+8:"/leo/_next/static/chunks/28bekgbomfo08.js"
+9:I[88442,["$2","$8"],"NotFoundView"]
+a:I[58068,["$2"],"SiteFooter"]
+e:I[97367,["$2"],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+14:"MetadataBoundary"
+15:I[97367,["$2"],"$14"]
+17:I[68027,["$2"],"default",1]
+:HL["/leo/_next/static/chunks/2l1jio7x7c8cb.css","style"]
+c:X
+d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L9",null,{}],[["$","script","script-0",{"src":"/leo/_next/static/chunks/28bekgbomfo08.js","async":true,"nonce":"$undefined"}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+b:[["children",{"s":"/_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/leo/_next/static/chunks/2l1jio7x7c8cb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/leo/_next/static/chunks/0s_obmmfv4-ny.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","className":"_2Kn6oa_variable -T-KAq_variable h-full antialiased","children":["$","body",null,{"className":"flex min-h-full flex-col","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"RealEstateAgent\",\"name\":\"Leo Xu\",\"email\":\"lxu@buxton.com.au\",\"telephone\":\"+61405127812\",\"areaServed\":[\"Balwyn\",\"Canterbury\",\"Box Hill\",\"Toorak\",\"Boroondara\"],\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"308B Whitehorse Road\",\"addressLocality\":\"Balwyn\",\"addressRegion\":\"VIC\",\"postalCode\":\"3103\",\"addressCountry\":\"AU\"}}"}}],["$","$L4",null,{"children":[["$","$L5",null,{}],["$","div",null,{"className":"flex-1","children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L9",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$La",null,{}]]}]]}]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[["$","link","0",{"rel":"stylesheet","href":"/leo/_next/static/chunks/2l1jio7x7c8cb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"idryEJCma1WlqqAkvN7be"}
+c:C
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+18:I[27201,["$2"],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"Leo Xu · 墨尔本东区"}],["$","meta","1",{"name":"description","content":"Leo Xu，墨尔本东区私人住宅顾问。Balwyn、Canterbury、Box Hill、Toorak 与 Boroondara。个人网站。"}],["$","meta","2",{"name":"author","content":"Leo Xu"}],["$","meta","3",{"property":"og:title","content":"Leo Xu · 墨尔本东区"}],["$","meta","4",{"property":"og:description","content":"Leo Xu，墨尔本东区私人住宅顾问。Balwyn、Canterbury、Box Hill、Toorak 与 Boroondara。个人网站。"}],["$","meta","5",{"property":"og:locale","content":"zh_CN"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"Leo Xu · 墨尔本东区"}],["$","meta","9",{"name":"twitter:description","content":"Leo Xu，墨尔本东区私人住宅顾问。Balwyn、Canterbury、Box Hill、Toorak 与 Boroondara。个人网站。"}],["$","link","10",{"rel":"icon","href":"/leo/icon.svg?icon.1ua1plt_5_4cs.svg","sizes":"any","type":"image/svg+xml"}],["$","$L18","11",{}]]
