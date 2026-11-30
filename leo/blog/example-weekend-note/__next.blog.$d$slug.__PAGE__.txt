@@ -1,0 +1,62 @@
+1:"$Sreact.fragment"
+2:"/leo/_next/static/chunks/0s_obmmfv4-ny.js"
+3:"LanguageProvider"
+4:I[33499,["$2"],"$3"]
+5:I[3020,["$2"],"SiteHeader"]
+6:I[39756,["$2"],"default"]
+7:I[37457,["$2"],"default"]
+8:"/leo/_next/static/chunks/28bekgbomfo08.js"
+9:I[88442,["$2","$8"],"NotFoundView"]
+a:I[58068,["$2"],"SiteFooter"]
+13:"/leo/_next/static/chunks/3mrsl74xnus_n.js"
+14:"/leo/_next/static/chunks/1afl0fwco4dxz.js"
+15:I[26023,["$2","$13","$14"],"ArticleView"]
+1a:"ViewportBoundary"
+1b:I[97367,["$2"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"$Sreact.suspense"
+1f:I[27201,["$2"],"IconMark"]
+:HL["/leo/_next/static/chunks/2l1jio7x7c8cb.css","style"]
+c:X
+f:X
+f:C
+16:T540,This is a sample. Leo will replace it with his own weekend notes. The structure is here so the article page can be read.
+
+## What the week was actually about
+
+Balwyn, Canterbury and Box Hill are not the same kind of life. On a quiet street, buyers talk about the garden and the school run in the same breath. In another pocket they care about the station, the shops, and whether Saturday still needs a car. A note can make that difference clear without leading on price.
+
+## Buyers usually ask about pace
+
+People ask whether inspections are busy, and whether they need to hurry. Write what you actually saw at open homes: which room people stayed in, and whether they asked about light, parking, or the floor. If a number has not been checked, it is not a market conclusion.
+
+## Sellers do not need to be pushed by a sentence
+
+An appraisal can simply be a conversation. It helps someone see where a home sits. It does not mean they have decided to sell.
+
+This site will not do three things:
+
+- publish a bait price
+- use “offers above” as a way to collect clicks
+- invent sale totals, star ratings, or client quotes
+
+## When the note is yours
+
+Set `example` to `false` at the top, and take the word Example out of the title. What stays is the observation you are willing to publish, the comparisons you have checked, and your own judgement.12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L15",null,{"post":{"slug":"example-weekend-note","example":true,"date":"2026-11-22","title":{"zh":"示例：一篇东区周末笔记可以怎样写","en":"Example: How a weekend note could read"},"summary":{"zh":"版式示例。没有真实成交价、拍卖率或客户原话，用来占住一篇市场观察的位置。","en":"A layout sample. No real prices, clearance rates, or client quotes. It only holds the place of a market note."},"body":{"zh":"这是一篇示例。Leo 之后会用自己的周末观察替换它。下面的结构只是为了让文章页先能读。\n\n## 这一周在看什么\n\nBalwyn、Canterbury 和 Box Hill 不是同一种生活。有的街道安静，买家会把上学距离和花园放在一起谈。有的街区更在意车站、店铺，以及周末是否还要开车。一篇笔记可以把这种差别写清楚，而不必先报一个价格。\n\n## 买方问的，常常是节奏\n\n人会问现在看房的人多不多，自己要不要赶。可以写你这周在开放日里见到的情形：大家在哪个房间停留，反复问的是采光、车位，还是楼层。没有核实过的数字，就不要写成市场结论。\n\n## 卖方不必被一句话推着走\n\n估价可以只是一次谈话。它帮助你了解房子在当下大概处在什么位置，并不等于你决定出售。\n\n这个网站不会做这几件事：\n\n- 不写引导性的低价\n- 不用「高于某价即售」来吸引点击\n- 不编造成交总数、评分或客户原话\n\n## 换成你自己的文章时\n\n把文首的 `example` 改成 `false`，标题里的「示例」也一并删掉。愿意公开的观察、你核对过的比较，以及你自己的判断，才会留在这里。","en":"$16"}}}],[["$","script","script-0",{"src":"/leo/_next/static/chunks/3mrsl74xnus_n.js","async":true}],"$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"slug","t":"d","k":"example-weekend-note","s":[]},"h":65632,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"blog","h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":131152,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/leo/_next/static/chunks/2l1jio7x7c8cb.css","precedence":"next"}],["$","script","script-0",{"src":"/leo/_next/static/chunks/0s_obmmfv4-ny.js","async":true}]],["$","html",null,{"lang":"zh-CN","className":"_2Kn6oa_variable -T-KAq_variable h-full antialiased","children":["$","body",null,{"className":"flex min-h-full flex-col","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"RealEstateAgent\",\"name\":\"Leo Xu\",\"email\":\"lxu@buxton.com.au\",\"telephone\":\"+61405127812\",\"areaServed\":[\"Balwyn\",\"Canterbury\",\"Box Hill\",\"Toorak\",\"Boroondara\"],\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"308B Whitehorse Road\",\"addressLocality\":\"Balwyn\",\"addressRegion\":\"VIC\",\"postalCode\":\"3103\",\"addressCountry\":\"AU\"}}"}}],["$","$L4",null,{"children":[["$","$L5",null,{}],["$","div",null,{"className":"flex-1","children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","$L9",null,{}],[]]}]}],["$","$La",null,{}]]}]]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"示例：一篇东区周末笔记可以怎样写 · Leo Xu"}],["$","meta","1",{"name":"description","content":"版式示例。没有真实成交价、拍卖率或客户原话，用来占住一篇市场观察的位置。"}],["$","meta","2",{"name":"author","content":"Leo Xu"}],["$","meta","3",{"property":"og:title","content":"Leo Xu · 墨尔本东区"}],["$","meta","4",{"property":"og:description","content":"Leo Xu，墨尔本东区私人住宅顾问。Balwyn、Canterbury、Box Hill、Toorak 与 Boroondara。个人网站。"}],["$","meta","5",{"property":"og:locale","content":"zh_CN"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"Leo Xu · 墨尔本东区"}],["$","meta","9",{"name":"twitter:description","content":"Leo Xu，墨尔本东区私人住宅顾问。Balwyn、Canterbury、Box Hill、Toorak 与 Boroondara。个人网站。"}],["$","link","10",{"rel":"icon","href":"/leo/icon.svg?icon.1ua1plt_5_4cs.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","11",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"a":"$@21","u":"$@22","b":"idryEJCma1WlqqAkvN7be"}
+23:I[97367,["$2"],"OutletBoundary"]
+17:["$","script","script-1",{"src":"/leo/_next/static/chunks/1afl0fwco4dxz.js","async":true}]
+18:["$","$L23",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@24"}]}]
+c:300
+24:null
+22:true
+c:C
+21:0
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+19:"$undefined"
